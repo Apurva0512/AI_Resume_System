@@ -6,7 +6,9 @@
     <title>AI Resume Ranking Result</title>
 
     <style>
-        # BASIC RESET
+        /* -----------------------------
+            🔹 BASIC RESET
+        ----------------------------- */
         * {
             margin: 0;
             padding: 0;
@@ -14,7 +16,6 @@
             font-family: 'Segoe UI', Arial, sans-serif;
         }
 
-        # Full page background and center layout
         body {
             min-height: 100vh;
             display: flex;
@@ -23,7 +24,6 @@
             background: linear-gradient(135deg, #667eea, #764ba2);
         }
 
-        # Main container box
         .container {
             width: 90%;
             max-width: 1000px;
@@ -33,19 +33,17 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         }
 
-        # Page heading
         h1 {
             text-align: center;
             margin-bottom: 25px;
             color: #333;
         }
 
-        # 🔙 BACK BUTTON 
+        /* 🔙 BACK BUTTON */
         .back-container {
             margin-bottom: 20px;
         }
 
-        # Back button style
         #backBtn {
             padding: 8px 18px;
             border: none;
@@ -56,18 +54,16 @@
             transition: 0.3s;
         }
 
-        # Hover effect
         #backBtn:hover {
             background: #6a5acd;
         }
 
-        # 📊 TABLE DESIGN 
+        /* 📊 TABLE DESIGN */
         table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        # Table header
         th {
             background: #667eea;
             color: white;
@@ -75,30 +71,30 @@
             text-align: center;
         }
 
-        # Table data
         td {
             padding: 15px;
             border: 1px solid #ddd;
             vertical-align: middle;
-            text-align: center; 
+            text-align: center; /* # NEW: All text center aligned */
         }
 
-        # Alternate row color
         tr:nth-child(even) {
             background: #f9f9f9;
         }
 
-        # 🟢 Top candidate highlight (Rank 1 or high score) 
+        /* 🟢 High candidate highlight (Rank 1 or high score) */
         .top-rank td {
-            background: #d4fcdb; 
+            background: #d4fcdb; /* Light Green */
         }
 
-        #🔴 Low candidate highlight (Score 4 or less) 
+        /* 🔴 Low candidate highlight (Score 4 or less) */
         .low-rank td {
-            background:  #ffe3e3  ; 
+            background:  #ffe3e3  ; /* Light Red */
         }
 
-        # RESUME INFO
+        /* -----------------------------
+            🔹 RESUME INFO
+        ----------------------------- */
         .resume-cell {
             display: flex;
             flex-direction: column;
@@ -106,21 +102,18 @@
             text-align: center;
         }
 
-        # Resume name
         .resume-name {
             font-weight: bold;
             margin-bottom: 8px;
             display: block;
         }
 
-        # Action buttons container
         .actions {
             display: flex;
             gap: 10px;
             justify-content: center;
         }
 
-        # Action links style
         .actions a {
             text-decoration: none;
             font-size: 11px;
@@ -130,7 +123,6 @@
             font-weight: bold;
         }
 
-        # View button
         .view-btn { 
             border: 1px solid #28a745; color: #28a745;
          }
@@ -138,7 +130,6 @@
             background: #28a745; color: white;
          }
 
-         # Download button 
         .down-btn { 
             border: 1px solid #007bff; color: #007bff; 
         }
@@ -146,7 +137,9 @@
             background: #007bff; color: white; 
         }
 
-         # FIELD DETAILS (Grid)
+        /* -----------------------------
+            🔹 FIELD DETAILS (Grid)
+        ----------------------------- */
         .details-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -156,7 +149,9 @@
             display: inline-grid; /* Center grid in cell */
         }
 
-        # SCORE & PROGRESS
+        /* -----------------------------
+            🔹 SCORE & PROGRESS
+        ----------------------------- */
         .score-num {
             font-size: 20px;
             font-weight: bold;
