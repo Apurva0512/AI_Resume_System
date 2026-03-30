@@ -3,18 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-
-    # Page Title
     <title>AI Resume Ranking Result</title>
 
     <style>
-       
         # BASIC RESET
         * {
-            margin: 0; # Remove default margin
-            padding: 0; # Remove default padding
-            box-sizing: border-box; # Include padding in width
-            font-family: 'Segoe UI', Arial, sans-serif; # Font style
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         # Full page background and center layout
@@ -43,7 +40,7 @@
             color: #333;
         }
 
-        # 🔙 BACK BUTTON
+        # 🔙 BACK BUTTON 
         .back-container {
             margin-bottom: 20px;
         }
@@ -64,10 +61,10 @@
             background: #6a5acd;
         }
 
-       # 📊 TABLE DESIGN
+        # 📊 TABLE DESIGN 
         table {
             width: 100%;
-            border-collapse: collapse; # Remove gaps between borders
+            border-collapse: collapse;
         }
 
         # Table header
@@ -83,7 +80,7 @@
             padding: 15px;
             border: 1px solid #ddd;
             vertical-align: middle;
-            text-align: center; # Center align all text
+            text-align: center; 
         }
 
         # Alternate row color
@@ -91,21 +88,21 @@
             background: #f9f9f9;
         }
 
-        # 🟢 Top rank highlight
+        # 🟢 Top candidate highlight (Rank 1 or high score) 
         .top-rank td {
-            background: #d4fcdb; # Light green
+            background: #d4fcdb; 
         }
 
-        # 🔴 Low score highlight
+        #🔴 Low candidate highlight (Score 4 or less) 
         .low-rank td {
-            background: #ffe3e3; # Light red
+            background:  #ffe3e3  ; 
         }
 
         # RESUME INFO
         .resume-cell {
             display: flex;
             flex-direction: column;
-            align-items: center; # Center content
+            align-items: center; /* Center name and buttons */
             text-align: center;
         }
 
@@ -135,39 +132,31 @@
 
         # View button
         .view-btn { 
-            border: 1px solid #28a745; 
-            color: #28a745;
-        }
-
-        # View hover
+            border: 1px solid #28a745; color: #28a745;
+         }
         .view-btn:hover { 
-            background: #28a745; 
-            color: white;
-        }
+            background: #28a745; color: white;
+         }
 
-        # Download button
+         # Download button 
         .down-btn { 
-            border: 1px solid #007bff; 
-            color: #007bff; 
+            border: 1px solid #007bff; color: #007bff; 
         }
-
-        # Download hover
         .down-btn:hover { 
-            background: #007bff; 
-            color: white; 
+            background: #007bff; color: white; 
         }
 
-        # FIELD DETAILS
+         # FIELD DETAILS (Grid)
         .details-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr; # Two column layout
+            grid-template-columns: 1fr 1fr;
             gap: 8px 15px;
             font-size: 13px;
-            text-align: left; # Text left aligned
-            display: inline-grid; # Center grid
+            text-align: left; /* Keep text left aligned inside grid */
+            display: inline-grid; /* Center grid in cell */
         }
 
-        # SCORE & PROGRESS BAR
+        # SCORE & PROGRESS
         .score-num {
             font-size: 20px;
             font-weight: bold;
@@ -175,7 +164,6 @@
             color: #764ba2;
         }
 
-        # Progress bar background
         .progress-bg {
             width: 100%;
             background: #eee;
@@ -183,7 +171,6 @@
             border-radius: 5px;
         }
 
-        # Progress fill (dynamic width)
         .progress-fill {
             height: 100%;
             background: #28a745;
@@ -195,16 +182,12 @@
 <body>
 
     <div class="container">
-
-        # Page Heading
         <h1>AI Resume Ranking Result</h1>
 
-        # Back button section
         <div class="back-container">
             <button id="backBtn" onclick="window.location.href='/'">← Back</button>
         </div>
 
-        # Result table
         <table>
             <thead>
                 <tr>
@@ -216,73 +199,36 @@
             </thead>
 
             <tbody>
-                # Loop through results (Flask/Jinja)
                 {% for r in results %}
-
-                # Apply condition:
-                # If first → green
-                # If low score → red
                 <tr class="{% if loop.index == 1 %}top-rank{% elif r.score <= 4 %}low-rank{% endif %}">
-
-                    # Rank number
                     <td style="font-weight: bold;">{{ loop.index }}</td>
                     
-                    # Resume column
                     <td>
                         <div class="resume-cell">
-
-                            # Resume file name
                             <span class="resume-name">{{ r.name }}</span>
-
-                            # Action buttons
                             <div class="actions">
-
-                                # View resume
                                 <a href="/resume/{{ r.name }}" target="_blank" class="view-btn">👁 VIEW</a>
-
-                                # Download resume
                                 <a href="/resume/{{ r.name }}" download class="down-btn">⬇ DOWNLOAD</a>
-
                             </div>
                         </div>
                     </td>
 
-                    # Details column
                     <td>
                         <div class="details-grid">
-
-                            # Skill score
                             <div><b>• Skill:</b> {{ r.skill }}/2</div>
-
-                            # Experience score
                             <div><b>• Experience:</b> {{ r.experience }}/2</div>
-
-                            # City match score
                             <div><b>• City:</b> {{ r.city }}/2</div>
-
-                            # Education score
                             <div><b>• Education:</b> {{ r.education }}/2</div>
-
                         </div>
                     </td>
 
-                    # Score column
                     <td>
-
-                        # Total score
                         <div class="score-num">{{ r.score }}/8</div>
-
-                        # Progress bar
                         <div class="progress-bg">
-
-                            # Dynamic fill based on percentage
                             <div class="progress-fill" style="width: {{ r.percentage }}%;"></div>
-
                         </div>
                     </td>
-
                 </tr>
-
                 {% endfor %}
             </tbody>
         </table>
